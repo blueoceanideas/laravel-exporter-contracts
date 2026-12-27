@@ -55,6 +55,9 @@ jobs:
         key: composer-php-${{ matrix.stack.php }}-${{ matrix.stack.laravel }}-${{ matrix.prefer }}-${{ hashFiles('composer.json') }}
 
     - name: Install dependencies
+      env:
+        # Every Laravel 8-11 release has an open advisory, so Composer refuses to install them for these test rows.
+        COMPOSER_NO_SECURITY_BLOCKING: '1'
       run: |
         composer require "laravel/framework:${{ matrix.stack.laravel }}" "orchestra/testbench:${{ matrix.stack.testbench }}" --no-interaction --no-update
         composer update --${{ matrix.prefer }} --prefer-dist --no-interaction
